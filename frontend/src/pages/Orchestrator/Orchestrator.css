@@ -1,0 +1,252 @@
+.orchestrator {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 64px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.orchestrator__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.orchestrator__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.orchestrator__title svg {
+  color: #5856d6;
+}
+
+.orchestrator__subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-top: 2px;
+}
+
+/* ── Chat Area ──────────────────────────────────────────────────────────── */
+.orchestrator__chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.orchestrator__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Message styles */
+.orch-msg {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 78%;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.orch-msg--user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.orch-msg__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #5856d6, #7c3aed);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(88, 86, 214, 0.2);
+}
+
+.orch-msg__bubble {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--font-size-sm);
+  line-height: 1.65;
+  color: #1d1d1f;
+  box-shadow: var(--shadow-xs);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.orch-msg__bubble p {
+  margin: 0;
+}
+
+.orch-msg__bubble p + p {
+  margin-top: var(--space-2);
+}
+
+.orch-msg--user .orch-msg__bubble {
+  background: linear-gradient(135deg, #5856d6, #7c3aed);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(88, 86, 214, 0.2);
+}
+
+.orch-msg__cursor {
+  animation: blink 1s step-end infinite;
+  color: #5856d6;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ── Input Area ─────────────────────────────────────────────────────────── */
+.orchestrator__input {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.orch-input {
+  flex: 1;
+  resize: none;
+  min-height: 48px;
+  max-height: 140px;
+  border-radius: var(--radius-xl) !important;
+  padding: var(--space-3) var(--space-5) !important;
+  font-size: var(--font-size-sm) !important;
+  line-height: 1.6;
+}
+
+.orch-send {
+  flex-shrink: 0;
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xl) !important;
+}
+
+/* ── Attachment Chip (in messages) ─────────────────────────────────────── */
+.orch-msg__attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-xs);
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--color-border);
+}
+
+.orch-msg__attachment-name {
+  font-weight: 600;
+  color: var(--color-text);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orch-msg__attachment-size {
+  color: var(--color-text-muted);
+}
+
+/* ── Attachment Preview (above input) ──────────────────────────────────── */
+.orchestrator__attachment-preview {
+  padding: 0 0 var(--space-3) 0;
+  animation: fadeInUp 0.2s ease-out;
+}
+
+.orch-attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  max-width: 340px;
+}
+
+.orch-attachment-chip__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.orch-attachment-chip__name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.orch-attachment-chip__meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.orch-attachment-chip__remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.orch-attachment-chip__remove:hover {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* ── Attach Button ─────────────────────────────────────────────────────── */
+.orch-attach-btn {
+  width: 44px;
+  height: 48px;
+  border-radius: var(--radius-lg) !important;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.orch-attach-btn:hover {
+  color: #5856d6;
+  background: rgba(88, 86, 214, 0.08);
+}
+
+@media (max-width: 640px) {
+  .orch-msg {
+    max-width: 90%;
+  }
+}
